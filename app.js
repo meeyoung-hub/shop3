@@ -1,5 +1,5 @@
 import { filterProducts } from "./search.js";
-import { addItem, setQuantity, removeItem, MIN_QTY, MAX_QTY } from "./cart.js";
+import { addItem, setQuantity, removeItem, summarize, MIN_QTY, MAX_QTY } from "./cart.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
@@ -7,6 +7,9 @@ const search = document.querySelector("#search");
 const reset = document.querySelector("#reset");
 const cartList = document.querySelector("#cart");
 const summary = document.querySelector("#summary");
+const emptyCartMessage = document.createElement("p");
+emptyCartMessage.textContent = "장바구니가 비어 있습니다.";
+cartList.before(emptyCartMessage);
 const state = { cart: [] };
 const productsById = new Map();
 let cartErrorMessage = "";
@@ -63,13 +66,15 @@ function createProductCard(product, index) {
 }
 
 function renderCart() {
+  const amounts = summarize(state.cart, [...productsById.values()]);
+  summary.textContent = `소계 ${amounts.subtotal.toLocaleString("ko-KR")}원 · 배송비 ${amounts.shipping.toLocaleString("ko-KR")}원 · 합계 ${amounts.payable.toLocaleString("ko-KR")}원`;
+  emptyCartMessage.hidden = state.cart.length !== 0;
   const existingRows = [...cartList.children];
   if (existingRows.length === state.cart.length &&
       state.cart.every((item, index) => existingRows[index].dataset.productId === String(item.productId))) {
     state.cart.forEach((item, index) => {
       existingRows[index].querySelector("input").value = String(item.quantity);
     });
-    summary.textContent = state.cart.length === 0 ? "장바구니가 비어 있습니다." : "";
     return;
   }
 
@@ -101,7 +106,6 @@ function renderCart() {
     return row;
   });
   cartList.replaceChildren(...rows);
-  summary.textContent = state.cart.length === 0 ? "장바구니가 비어 있습니다." : "";
 }
 
 function clearCartError() {

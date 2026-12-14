@@ -35,3 +35,39 @@ export function setQuantity(cart, productId, qty) {
 export function removeItem(cart, productId) {
   return cart.filter((item) => item.productId !== productId);
 }
+
+export const FREE_SHIPPING_MIN = 30000;
+export const SHIPPING_FEE = 3000;
+
+export function toLines(cart, products) {
+  return cart.map((item) => {
+    const product = products.find((entry) => entry.id === item.productId);
+    if (!product) {
+      throw new Error(`상품을 찾을 수 없습니다: ${String(item.productId)}`);
+    }
+    return {
+      productId: item.productId,
+      name: product.name,
+      price: product.price,
+      qty: item.quantity,
+    };
+  });
+}
+
+export function total(lines) {
+  return lines.reduce((sum, line) => {
+    assertValidQuantity(line.qty);
+    return sum + line.price * line.qty;
+  }, 0);
+}
+
+export function shippingFee(subtotal) {
+  return subtotal === 0 || subtotal >= FREE_SHIPPING_MIN ? 0 : SHIPPING_FEE;
+}
+
+export function summarize(cart, products) {
+  const subtotal = total(toLines(cart, products));
+  const discount = 0;
+  const shipping = shippingFee(subtotal);
+  return { subtotal, discount, shipping, payable: subtotal - discount + shipping };
+}
