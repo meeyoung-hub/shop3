@@ -1,8 +1,8 @@
 const productList = document.querySelector("#product-list");
 const illustrations = {
-  P01: { icon: "☕", color: "peach", label: "COZY MOMENTS" },
-  P02: { icon: "👜", color: "yellow", label: "LIGHT & EASY" },
-  P03: { icon: "📒", color: "green", label: "LITTLE IDEAS" },
+  P01: { image: "./images/mug.png", color: "peach", label: "COZY MOMENTS" },
+  P02: { image: "./images/ecobag.png", color: "yellow", label: "LIGHT & EASY" },
+  P03: { image: "./images/note.png", color: "green", label: "LITTLE IDEAS" },
 };
 
 function createProductCard(product, index) {
@@ -21,13 +21,19 @@ function createProductCard(product, index) {
   const visualLabel = document.createElement("span");
   visualLabel.className = "visual-label";
   visualLabel.textContent = illustration.label;
-  const icon = document.createElement("span");
-  icon.className = "product-icon";
-  icon.textContent = illustration.icon;
+  const picture = document.createElement(illustration.image ? "img" : "span");
+  if (illustration.image) {
+    picture.className = "product-image";
+    picture.src = illustration.image;
+    picture.alt = "";
+  } else {
+    picture.className = "product-icon";
+    picture.textContent = illustration.icon;
+  }
   const visualNumber = document.createElement("span");
   visualNumber.className = "visual-number";
   visualNumber.textContent = String(index + 1).padStart(2, "0");
-  visual.append(visualLabel, icon, visualNumber);
+  visual.append(visualLabel, picture, visualNumber);
 
   const details = document.createElement("div");
   details.className = "product-details";
