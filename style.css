@@ -11,7 +11,8 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 3px solid #d97448; outline-offset: 5px; }
+:focus-visible { outline: 3px solid #1a56db; outline-offset: 2px; }
+button { min-height: 44px; }
 
 .site-header { background: #fbfaf6; }
 .header-inner {
@@ -68,7 +69,7 @@ nav a:hover, .header-link:hover { color: #d97448; }
 .section-heading p:last-child { margin: 12px 0 0; color: #8a8e83; font-size: 13px; }
 .section-label { color: #899082; font-size: 11px; white-space: nowrap; }
 .section-label span { margin-left: 10px; }
-.products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+.products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
 .product-visual { position: relative; aspect-ratio: 1 / .9; display: grid; place-items: center; overflow: hidden; }
 .product-visual::before { content: ""; position: absolute; width: 60%; aspect-ratio: 1; border-radius: 50%; background: #ffffff52; }
 .peach { background: #f1e4da; }
@@ -113,7 +114,7 @@ footer span:last-child { margin-left: auto; }
   .products-section { padding: 75px 24px; }
   .section-heading { align-items: start; }
   .section-label { display: none; }
-  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .products { gap: 16px; }
   .product-icon { font-size: 65px; }
   .visual-label { top: 12px; left: 12px; font-size: 8px; }
   .visual-number { right: 12px; bottom: 12px; }
@@ -121,6 +122,6 @@ footer span:last-child { margin-left: auto; }
   footer { padding: 25px 24px; gap: 10px; }
 }
 
-@media (max-width: 360px) {
-  .products { grid-template-columns: 1fr; }
+@media (min-width: 800px) {
+  .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
