@@ -16,10 +16,10 @@
         <h1>바람상점</h1>
       </a>
       <nav aria-label="주 메뉴">
-        <a href="#products">상품 둘러보기</a>
+        <a href="#shop-products">상품 둘러보기</a>
         <a href="#about">상점 이야기</a>
       </nav>
-      <a class="header-link" href="#products">쇼핑하기 <span aria-hidden="true">↗</span></a>
+      <a class="header-link" href="#shop-products">쇼핑하기 <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
@@ -30,7 +30,7 @@
           <p class="eyebrow"><span></span> EVERYDAY, A LITTLE BREEZE</p>
           <h2>평범한 하루에<br><em>기분 좋은 바람</em>을.</h2>
           <p class="hero-description">매일 곁에 두고 싶은 작은 것들.<br>바람상점이 당신의 일상을 가볍게 채워드려요.</p>
-          <a class="button" href="#products">우리의 물건들 만나보기 <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#shop-products">우리의 물건들 만나보기 <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="art-circle"></div>
@@ -47,7 +47,7 @@
       <div class="hero-bottom"><span>작은 취향이 모여 만드는 나다운 하루</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
 
-    <section class="products-section" id="products">
+    <section class="products-section" id="shop-products">
       <div class="section-heading">
         <div>
           <p class="eyebrow"><span></span> OUR LITTLE FAVORITES</p>
@@ -56,9 +56,8 @@
         </div>
         <span class="section-label">바람상점의 추천 상품 <span aria-hidden="true">↘</span></span>
       </div>
-      <div class="product-grid" id="product-list" aria-live="polite">
-        <p class="status">상품을 불러오고 있어요.</p>
-      </div>
+      <p id="message" role="status"></p>
+      <ul id="products" class="products"></ul>
     </section>
 
     <section class="closing">
