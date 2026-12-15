@@ -1,5 +1,6 @@
 import { filterProducts } from "./search.js";
 import { addItem, setQuantity, removeItem, summarize, MIN_QTY, MAX_QTY } from "./cart.js";
+import { saveCart, loadCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
@@ -119,6 +120,13 @@ function update(change) {
   try {
     state.cart = change();
     clearCartError();
+    try {
+      saveCart(localStorage, state.cart);
+    } catch (error) {
+      console.error("장바구니를 저장하지 못했습니다.", error);
+      cartErrorMessage = "장바구니를 저장하지 못했습니다.";
+      message.textContent = cartErrorMessage;
+    }
   } catch (error) {
     if (error instanceof RangeError) {
       cartErrorMessage = `${error.message} (${MIN_QTY}~${MAX_QTY} 사이의 정수만 입력할 수 있습니다)`;
@@ -154,11 +162,14 @@ async function loadProducts() {
     for (const product of validProducts) {
       productsById.set(product.id, product);
     }
+    const { cart, warning } = loadCart(localStorage, validProducts);
+    state.cart = cart;
+    renderCart();
     const renderProducts = (items) => {
       productList.replaceChildren(...items.map(createProductCard));
     };
     renderProducts(validProducts);
-    message.textContent = validProducts.length === 0 ? "등록된 상품이 없습니다." : "";
+    message.textContent = warning || (validProducts.length === 0 ? "등록된 상품이 없습니다." : "");
     search.addEventListener("input", () => {
       const results = filterProducts(validProducts, search.value);
       renderProducts(results);
